@@ -1,0 +1,154 @@
+.checkout-glow {
+  position: fixed;
+  inset: auto auto -16% -10%;
+  width: min(760px, 68vw);
+  height: min(760px, 68vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ios-accent-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.checkout-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.back-link {
+  grid-column: 1 / -1;
+}
+
+.plan-summary,
+.transaction-card {
+  border-radius: var(--ios-radius-lg);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-card-bg);
+  box-shadow: var(--ios-shadow-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(1rem, 2vw, 1.3rem);
+}
+
+.plan-summary {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.plan-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+  color: var(--ios-text);
+}
+
+.plan-price {
+  margin: 0;
+  font-size: clamp(2rem, 5.2vw, 3rem);
+  line-height: 1;
+  color: var(--ios-accent);
+  font-weight: 700;
+}
+
+.plan-copy {
+  margin: 0;
+  color: var(--ios-text-muted);
+}
+
+.plan-detail,
+.helper,
+.fake-note {
+  color: var(--ios-text-muted);
+}
+
+.list-title {
+  margin: 0.8rem 0 0;
+  font-size: 0.84rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ios-text-muted);
+}
+
+.benefits-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ios-text-muted);
+  line-height: 1.5;
+}
+
+.transaction-card {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.transaction-card h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+}
+
+.fake-note {
+  margin: 0;
+  border-radius: var(--ios-radius-sm);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-bg-secondary);
+  padding: 0.7rem 0.8rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.88rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.field.span-2 {
+  grid-column: 1 / -1;
+}
+
+.terms-row {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: var(--ios-text-muted);
+  font-weight: 500;
+}
+
+.terms-row input {
+  margin-top: 0.17rem;
+}
+
+.pay-btn {
+  margin-top: 0.7rem;
+}
+
+.next-link {
+  margin-top: 0.6rem;
+}
+
+.next-link.is-hidden {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,74 @@
+.search-glow {
+  position: fixed;
+  inset: 8% auto auto -12%;
+  width: min(760px, 72vw);
+  height: min(760px, 72vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ios-accent-glow), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.search-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.95rem, 4.6vw, 3rem);
+}
+
+.location-panel {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.results-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0.85rem;
+}
+
+.result-card {
+  border-radius: var(--ios-radius-md);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-card-solid);
+  box-shadow: var(--ios-shadow-soft);
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.48rem;
+  transition: transform 220ms var(--ios-ease), box-shadow 220ms var(--ios-ease);
+}
+
+.result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ios-shadow-lift);
+}
+
+.result-card h3 {
+  font-size: 1.05rem;
+}
+
+.result-meta {
+  margin: 0;
+  color: var(--ios-text-muted);
+  font-size: 0.93rem;
+}
+
+.proximity-badge {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.3rem 0.62rem;
+  background: var(--ios-accent-soft);
+  border: 1px solid var(--ios-line-strong);
+  color: var(--ios-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}

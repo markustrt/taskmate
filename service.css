@@ -1,0 +1,165 @@
+.service-glow {
+  position: fixed;
+  inset: -8% -8% auto auto;
+  width: min(720px, 64vw);
+  height: min(720px, 64vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ios-accent-glow), transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.service-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.hero,
+.details-panel {
+  grid-column: 1 / -1;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 4.3vw, 2.9rem);
+}
+
+.details-panel {
+  display: grid;
+  gap: 0.48rem;
+}
+
+.description {
+  margin-top: 0.32rem;
+  color: var(--ios-text-muted);
+}
+
+.booking-panel,
+.chat-panel,
+.rating-panel {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.chat-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.seller-note {
+  margin: 0;
+}
+
+.seller-link {
+  font-weight: 600;
+}
+
+.chat-log {
+  min-height: 200px;
+  max-height: 340px;
+  overflow: auto;
+  padding: 0.65rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.chat-message {
+  max-width: 86%;
+  padding: 0.62rem 0.66rem;
+  font-size: 0.95rem;
+}
+
+.chat-message p {
+  margin: 0;
+}
+
+.chat-message.is-customer {
+  justify-self: start;
+}
+
+.chat-message.is-seller {
+  justify-self: end;
+}
+
+.chat-meta {
+  margin: 0 0 0.32rem;
+  color: var(--ios-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.message-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.55rem;
+}
+
+.star-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.star-btn {
+  border: 1px solid var(--ios-line-strong);
+  border-radius: 10px;
+  background: var(--ios-bg-secondary);
+  color: var(--ios-text-muted);
+  font-size: 1.26rem;
+  line-height: 1;
+  padding: 0.42rem 0.52rem;
+  cursor: pointer;
+  transition: transform 180ms var(--ios-ease), box-shadow 180ms var(--ios-ease), background-color 180ms var(--ios-ease), color 180ms var(--ios-ease);
+}
+
+.star-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--ios-shadow-soft);
+}
+
+.star-btn.is-active {
+  background: var(--ios-accent-soft);
+  color: var(--ios-accent);
+}
+
+.rating-list {
+  display: grid;
+  gap: 0.68rem;
+}
+
+.rating-card {
+  border-radius: var(--ios-radius-md);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-card-solid);
+  padding: 0.9rem;
+}
+
+.rating-stars {
+  margin: 0;
+  color: var(--ios-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .service-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .message-form {
+    grid-template-columns: 1fr;
+  }
+
+  .message-form .action-btn {
+    width: 100%;
+  }
+}

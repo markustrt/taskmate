@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Premium Plan Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="plan_checkout.css">
+  <link rel="stylesheet" href="../../shared/apple-ui.css">
+</head>
+<body>
+  <div class="checkout-glow" aria-hidden="true"></div>
+
+  <main class="checkout-layout">
+    <a href="../register_service.html" class="back-link">Back to plans</a>
+
+    <section class="plan-summary" aria-label="Selected plan details">
+      <p class="kicker">SERVICE PLAN</p>
+      <h1 class="plan-title">Premium Plan</h1>
+      <p class="plan-price">$50</p>
+      <p class="plan-copy">Top-tier service with priority support and the highest quality results.</p>
+      <p class="plan-detail">Best for important tasks where quality matters most.</p>
+      <h2 class="list-title">What you get</h2>
+      <ul class="benefits-list">
+        <li>Priority response and handling</li>
+        <li>Highest quality service output</li>
+        <li>Best option for critical tasks</li>
+      </ul>
+    </section>
+
+    <section class="transaction-card" aria-label="Transaction form">
+      <h2>Complete Your Transaction</h2>
+      <p class="helper">Enter your information below to purchase the Premium plan.</p>
+      <p class="fake-note">This is a demo transaction form. No real payment will be processed.</p>
+
+      <form id="transaction-form" novalidate>
+        <input type="hidden" name="plan" value="Premium">
+        <input type="hidden" name="amount" value="$50">
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" autocomplete="country-name" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="billing-address">Billing address</label>
+            <textarea id="billing-address" name="billingAddress" rows="2" autocomplete="street-address" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="cardholder">Cardholder name</label>
+            <input id="cardholder" name="cardholder" type="text" autocomplete="cc-name" required>
+          </div>
+
+          <div class="field">
+            <label for="card-number">Card number</label>
+            <input id="card-number" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" required>
+          </div>
+
+          <div class="field">
+            <label for="expiry">Expiry</label>
+            <input id="expiry" name="expiry" type="month" autocomplete="cc-exp" required>
+          </div>
+
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" required>
+          </div>
+        </div>
+
+        <label class="terms-row" for="terms">
+          <input id="terms" name="terms" type="checkbox" required>
+          <span>I confirm that the provided details are correct and I agree to proceed.</span>
+        </label>
+
+        <button class="pay-btn" type="submit">Pay $50</button>
+        <p id="form-status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="../../shared/countries.js"></script>
+  <script src="plan_checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+.my-box_green {
+  position: fixed;
+  inset: -14% -6% auto auto;
+  width: min(760px, 70vw);
+  height: min(760px, 70vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ios-accent-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.register-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 0.55rem;
+}
+
+h1.my-heading {
+  font-size: clamp(2rem, 5.2vw, 3.45rem);
+  margin: 0;
+}
+
+p.my-paragraph {
+  margin: 0 auto;
+  max-width: 720px;
+  color: var(--ios-text-muted);
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+  align-items: stretch;
+}
+
+.plan-card {
+  border-radius: var(--ios-radius-lg);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-card-solid);
+  box-shadow: var(--ios-shadow-soft);
+  padding: 1rem;
+  text-align: left;
+  display: grid;
+  gap: 0.72rem;
+  cursor: pointer;
+  transition: transform 220ms var(--ios-ease), box-shadow 220ms var(--ios-ease), border-color 220ms var(--ios-ease);
+}
+
+.plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ios-shadow-lift);
+  border-color: var(--ios-accent);
+}
+
+.tier {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ios-text);
+}
+
+.price {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--ios-accent);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.summary {
+  color: var(--ios-text-muted);
+  font-weight: 500;
+}
+
+.detail {
+  color: var(--ios-text-muted);
+  font-size: 0.93rem;
+}
+
+.cta {
+  margin-top: auto;
+}
+
+.my-box_5,
+.my-box_50 {
+  border-color: var(--ios-line-strong);
+}
+
+@media (max-width: 980px) {
+  .plans {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+}

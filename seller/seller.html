@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Seller Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="seller.css">
+  <link rel="stylesheet" href="../shared/apple-ui.css">
+</head>
+<body>
+  <div class="seller-glow" aria-hidden="true"></div>
+
+  <main class="seller-layout">
+    <a href="../hello.html" class="back-link home-link">Back to home</a>
+
+    <header class="hero panel">
+      <p class="kicker">SELLER WORKSPACE</p>
+      <h1>Connect Seller Account</h1>
+      <p class="subtitle">Use your service contact email to connect and respond to customer bookings.</p>
+    </header>
+
+    <section class="panel connect-panel" aria-label="Connect seller account">
+      <h2>Seller Connection</h2>
+      <form id="connect-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="seller-email">Seller email</label>
+            <input id="seller-email" name="sellerEmail" type="email" placeholder="same as service contact email" required>
+          </div>
+
+          <div class="field">
+            <label for="seller-name">Name</label>
+            <input id="seller-name" name="sellerName" type="text" placeholder="Example: Maria" required>
+          </div>
+        </div>
+        <button type="submit" class="action-btn connect-submit">Connect Account</button>
+        <p id="connect-status" class="status" aria-live="polite"></p>
+      </form>
+
+      <div id="session-box" class="session-box is-hidden">
+        <p id="session-text" class="meta"></p>
+        <button id="disconnect-btn" class="action-btn secondary-btn" type="button">Disconnect</button>
+      </div>
+    </section>
+
+    <section class="panel workspace-panel" aria-label="Seller workspace">
+      <h2>Bookings and Replies</h2>
+      <p class="helper">You can manage only services where the contact email matches the connected seller account.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="seller-service-picker">Your service</label>
+          <select id="seller-service-picker"></select>
+        </div>
+
+        <div class="field">
+          <label for="seller-booking-picker">Customer booking</label>
+          <select id="seller-booking-picker"></select>
+        </div>
+      </div>
+
+      <p id="seller-booking-state" class="meta"></p>
+
+      <div class="status-actions">
+        <button id="seller-progress-btn" class="action-btn secondary-btn" type="button">Mark In Progress</button>
+        <button id="seller-complete-btn" class="action-btn secondary-btn" type="button">Mark Completed</button>
+      </div>
+
+      <div id="seller-chat-log" class="chat-log"></div>
+
+      <form id="seller-message-form" class="message-form" novalidate>
+        <input id="seller-message-text" name="sellerMessageText" type="text" placeholder="Reply to customer..." required>
+        <button type="submit" class="action-btn">Send Reply</button>
+      </form>
+      <p id="seller-message-status" class="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="seller.js"></script>
+</body>
+</html>

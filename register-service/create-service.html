@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Create Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="create-service.css">
+  <link rel="stylesheet" href="../shared/apple-ui.css">
+</head>
+<body>
+  <div class="service-glow" aria-hidden="true"></div>
+
+  <main class="service-layout">
+    <a href="register_service.html" class="back-link">Back to plans</a>
+
+    <header class="hero">
+      <p class="kicker">SERVICE BUILDER</p>
+      <h1>Create Your Service</h1>
+      <p class="subtitle">Create a simple listing with only the essential details clients need.</p>
+    </header>
+
+    <section class="panel purchase-panel" aria-label="Purchase details">
+      <h2>Payment Reference</h2>
+      <p><strong>Selected plan:</strong> <span id="selected-plan">Not linked</span></p>
+      <p><strong>Amount paid:</strong> <span id="amount-paid">Not linked</span></p>
+      <p><strong>Transaction ID:</strong> <span id="transaction-id">Not linked</span></p>
+      <p class="panel-note">Tip: use a clear title and detailed description to increase trust.</p>
+    </section>
+
+    <section class="panel form-panel" aria-label="Service form">
+      <h2>Service Information</h2>
+      <form id="service-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="service-title">Service name</label>
+            <input id="service-title" name="serviceTitle" type="text" placeholder="Example: Website landing page audit" required>
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Select category</option>
+              <option value="Design">Design</option>
+              <option value="Development">Development</option>
+              <option value="Writing">Writing</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Support">Support</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="price-model">Pricing type</label>
+            <select id="price-model" name="priceModel" required>
+              <option value="service">Price for full service</option>
+              <option value="hour">Price per hour</option>
+              <option value="day">Price per day</option>
+              <option value="week">Price per week</option>
+              <option value="month">Price per month</option>
+              <option value="year">Price per year</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="price" id="price-label">Price (USD)</label>
+            <input id="price" name="price" type="number" min="1" step="0.01" placeholder="25" required>
+          </div>
+
+          <div class="field">
+            <label for="service-country">Country</label>
+            <select id="service-country" name="serviceCountry" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" placeholder="Example: Chisinau" required>
+          </div>
+
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="contactEmail" type="email" placeholder="your@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="phone-number">Phone number</label>
+            <input id="phone-number" name="phoneNumber" type="tel" placeholder="+1 555 123 4567" required>
+          </div>
+
+          <div class="field span-2">
+            <label for="description">Service description</label>
+            <textarea id="description" name="description" rows="7" placeholder="Write a short and clear description of what you offer." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="create-btn">Create Service</button>
+        <p id="service-status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel listings-panel" aria-label="Created services">
+      <h2>Created Services</h2>
+      <div id="service-list" class="service-list"></div>
+    </section>
+  </main>
+
+  <script src="../shared/countries.js"></script>
+  <script src="create-service.js"></script>
+</body>
+</html>

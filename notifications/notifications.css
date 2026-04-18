@@ -1,0 +1,104 @@
+.notifications-glow {
+  position: fixed;
+  inset: auto -10% -18% auto;
+  width: min(720px, 68vw);
+  height: min(720px, 68vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ios-accent-glow), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.notifications-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.8vw, 3rem);
+}
+
+.notifications-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.notification-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.notification-card {
+  border-radius: var(--ios-radius-md);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-card-solid);
+  box-shadow: var(--ios-shadow-soft);
+  padding: 0.95rem;
+  display: grid;
+  gap: 0.5rem;
+  transition: transform 220ms var(--ios-ease), box-shadow 220ms var(--ios-ease);
+}
+
+.notification-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ios-shadow-lift);
+}
+
+.notification-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--ios-text);
+}
+
+.notification-meta {
+  margin: 0;
+  color: var(--ios-text-muted);
+  font-size: 0.92rem;
+}
+
+.notification-message {
+  margin: 0;
+  border-radius: var(--ios-radius-sm);
+  border: 1px solid var(--ios-line);
+  background: var(--ios-accent-soft);
+  padding: 0.64rem 0.7rem;
+  color: var(--ios-text);
+  white-space: pre-wrap;
+}
+
+.notification-actions {
+  display: flex;
+  gap: 0.56rem;
+  flex-wrap: wrap;
+}
+
+.notification-actions .action-btn,
+.notification-actions .secondary-btn {
+  min-width: 180px;
+}
+
+.notification-empty {
+  margin: 0;
+  color: var(--ios-text-muted);
+}
+
+@media (max-width: 720px) {
+  .notifications-header .quick-btn {
+    width: 100%;
+  }
+
+  .notification-actions .action-btn,
+  .notification-actions .secondary-btn {
+    width: 100%;
+  }
+}

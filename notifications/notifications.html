@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet" href="../shared/apple-ui.css">
+</head>
+<body>
+  <div class="notifications-glow" aria-hidden="true"></div>
+
+  <main class="notifications-layout">
+    <a href="../hello.html" class="back-link home-link">Back to home</a>
+
+    <header class="hero panel">
+      <p class="kicker">MESSAGE CENTER</p>
+      <h1>Notifications</h1>
+      <p class="subtitle">See the latest booking messages and jump into the right conversation instantly.</p>
+    </header>
+
+    <section class="panel notifications-panel" aria-label="Message notifications">
+      <div class="notifications-header">
+        <h2>Latest Message Updates</h2>
+        <button id="refresh-btn" type="button" class="quick-btn secondary-btn">Refresh</button>
+      </div>
+
+      <p id="notifications-state" class="meta"></p>
+      <div id="notification-list" class="notification-list"></div>
+    </section>
+  </main>
+
+  <script src="notifications.js"></script>
+</body>
+</html>

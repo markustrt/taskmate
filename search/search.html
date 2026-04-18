@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Search Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="../shared/apple-ui.css">
+</head>
+<body>
+  <div class="search-glow" aria-hidden="true"></div>
+
+  <main class="search-layout">
+    <a href="../hello.html" class="back-link home-link">Back to home</a>
+
+    <header class="hero panel">
+      <p class="kicker">SMART SEARCH</p>
+      <h1>Search Results</h1>
+      <p class="subtitle">Showing services for: <strong id="query-text"></strong></p>
+    </header>
+
+    <section class="panel location-panel" aria-label="Location prompt">
+      <h2>Where are you located?</h2>
+      <p class="helper">We use your location first to suggest the closest matching services.</p>
+
+      <form id="location-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="search-country">Country</label>
+            <select id="search-country" name="searchCountry" required>
+              <option value="">Select country</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="search-city">City</label>
+            <input id="search-city" name="searchCity" type="text" placeholder="Example: New York" required>
+          </div>
+        </div>
+
+        <button type="submit" class="action-btn">Find Closest Services</button>
+        <p id="location-status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel results-panel" aria-label="Matching services">
+      <h2>Closest Matches</h2>
+      <div id="results-list" class="results-list"></div>
+    </section>
+  </main>
+
+  <script src="../shared/countries.js"></script>
+  <script src="search.js"></script>
+</body>
+</html>

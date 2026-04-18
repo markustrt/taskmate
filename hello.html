@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adela | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hello.css">
+  <link rel="stylesheet" href="shared/apple-ui.css">
+</head>
+<body>
+  <div class="home-glow" aria-hidden="true"></div>
+
+  <main class="home-layout">
+    <header class="hero panel">
+      <p class="kicker">TRUSTED SERVICES MARKET</p>
+      <h1>Find Top-Rated Services</h1>
+      <p class="subtitle">Search by service, then book and chat directly in the app.</p>
+    </header>
+
+    <section class="panel search-panel" aria-label="Search services">
+      <h2>Search Service</h2>
+      <div class="search-box">
+        <input type="text" class="search-bar" placeholder="Example: Design, copywriting, support..." id="search-bar">
+        <button id="submit-btn" class="action-btn" type="button">Search</button>
+      </div>
+      <p id="search-hint" class="search-hint"></p>
+    </section>
+
+    <section class="actions-row" aria-label="Quick actions">
+      <button id="register-btn" class="quick-btn" type="button">Register Service</button>
+      <button id="seller-btn" class="quick-btn" type="button">Seller Portal</button>
+      <button id="notifications-btn" class="quick-btn" type="button">Notifications</button>
+      <button id="about-btn" class="quick-btn secondary-btn" type="button">What our clients say about us?</button>
+    </section>
+
+    <section class="panel services-section" aria-label="Best rated services">
+      <div class="services-header">
+        <h2>Best Rated and Most Rated Services</h2>
+        <p>Only services with real completed ratings appear here.</p>
+      </div>
+      <div id="home-service-list" class="home-service-list"></div>
+    </section>
+  </main>
+
+  <script src="hello.js"></script>
+</body>
+</html>
